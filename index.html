@@ -6,119 +6,133 @@
   <title>¡No presiones el botón!</title>
   <style>
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     body {
-      background-color: #121212;
-      height: 100vh;
       display: flex;
-      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
       align-items: center;
+      justify-content: center;
       overflow: hidden;
+      background: #121212;
       font-family: Arial, sans-serif;
     }
 
-    /* Estilo del botón inicial */
     #btn-susto {
       padding: 25px 50px;
+      border: 0;
+      border-radius: 12px;
+      background: #d90429;
+      box-shadow: 0 8px 25px rgb(217 4 41 / 50%);
+      color: #fff;
+      cursor: pointer;
       font-size: 28px;
       font-weight: bold;
-      color: white;
-      background-color: #d90429;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: 0 8px 25px rgba(217, 4, 41, 0.5);
       transition: transform 0.2s, background-color 0.2s;
     }
 
     #btn-susto:hover {
-      background-color: #ef233c;
       transform: scale(1.05);
+      background: #ef233c;
     }
 
     #btn-susto:active {
       transform: scale(0.95);
     }
 
-    /* Contenedor del monstruo (oculto al inicio) */
-    #monstruo-contenedor {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: black;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      animation: parpadeo 0.1s infinite;
+    #btn-susto:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 5px;
     }
 
-    /* Animación de brinco y temblor del monstruo */
+    #monstruo-contenedor[hidden] {
+      display: none;
+    }
+
+    #monstruo-contenedor {
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #160000;
+    }
+
     #monstruo {
       width: 90vmin;
       max-width: 600px;
-      animation: brinco 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards,
-                 temblor 0.08s infinite 0.35s;
+      animation: brinco 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.49) both,
+                 temblor 0.12s 0.35s infinite;
     }
 
     @keyframes brinco {
-      0% {
+      from {
         transform: scale(0.05) translateY(300px);
         opacity: 0;
       }
-      100% {
-        transform: scale(1.15) translateY(0);
+      to {
+        transform: scale(1.15);
         opacity: 1;
       }
     }
 
     @keyframes temblor {
-      0% { transform: translate(4px, 4px) rotate(1deg) scale(1.15); }
-      25% { transform: translate(-4px, -3px) rotate(-1deg) scale(1.18); }
-      50% { transform: translate(-3px, 4px) rotate(1deg) scale(1.15); }
-      75% { transform: translate(4px, -4px) rotate(-1deg) scale(1.18); }
-      100% { transform: translate(0, 0) rotate(0deg) scale(1.15); }
+      0%, 100% { transform: translate(0, 0) rotate(0) scale(1.15); }
+      25% { transform: translate(-3px, 2px) rotate(-0.5deg) scale(1.16); }
+      50% { transform: translate(3px, -2px) rotate(0.5deg) scale(1.15); }
+      75% { transform: translate(-2px, -2px) rotate(-0.5deg) scale(1.16); }
     }
 
-    @keyframes parpadeo {
-      0%, 100% { background-color: #000000; }
-      50% { background-color: #3a0000; }
+    @media (prefers-reduced-motion: reduce) {
+      #monstruo {
+        animation: none;
+      }
+
+      #btn-susto {
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
+  <button id="btn-susto" type="button">Presiona el botón</button>
 
-  <button id="btn-susto">Presiona el botón</button>
-
-  <div id="monstruo-contenedor">
-    <!-- Monstruo dibujado en SVG para que cargue al instante -->
-    <svg id="monstruo" viewBox="0 0 400 400" xmlns="http://w3.org">
-      <!-- Cabeza deforme -->
+  <div
+    id="monstruo-contenedor"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Sorpresa"
+    tabindex="-1"
+    hidden
+  >
+    <svg
+      id="monstruo"
+      viewBox="0 0 400 400"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Monstruo con ojos saltones y una boca abierta"
+    >
       <path d="M80,150 C60,50 340,50 320,150 C340,250 290,370 200,380 C110,370 60,250 80,150 Z" fill="#1e241e" stroke="#000" stroke-width="8"/>
-      <!-- Cuernos -->
       <path d="M100,100 Q50,20 120,60 Z" fill="#4a0e0e"/>
       <path d="M300,100 Q350,20 280,60 Z" fill="#4a0e0e"/>
-      <!-- Ojos desorbitados -->
       <circle cx="140" cy="150" r="38" fill="#fff"/>
       <circle cx="260" cy="150" r="38" fill="#fff"/>
-      <circle cx="140" cy="150" r="10" fill="#ff0000"/>
-      <circle cx="260" cy="150" r="10" fill="#ff0000"/>
+      <circle cx="140" cy="150" r="10" fill="#f00"/>
+      <circle cx="260" cy="150" r="10" fill="#f00"/>
       <circle cx="140" cy="150" r="4" fill="#000"/>
       <circle cx="260" cy="150" r="4" fill="#000"/>
-      <!-- Ojeras -->
-      <path d="M100,185 Q140,210 180,185" stroke="#000" stroke-width="6" fill="none"/>
-      <path d="M220,185 Q260,210 300,185" stroke="#000" stroke-width="6" fill="none"/>
-      <!-- Boca enorme gritando -->
+      <path d="M100,185 Q140,210 180,185" fill="none" stroke="#000" stroke-width="6"/>
+      <path d="M220,185 Q260,210 300,185" fill="none" stroke="#000" stroke-width="6"/>
       <ellipse cx="200" cy="285" rx="75" ry="85" fill="#2b0000" stroke="#000" stroke-width="8"/>
-      <!-- Dientes afilados superiores -->
       <polygon points="140,225 155,260 170,220" fill="#e6e6c8"/>
       <polygon points="175,215 190,255 205,215" fill="#e6e6c8"/>
       <polygon points="210,215 225,255 240,220" fill="#e6e6c8"/>
       <polygon points="240,225 255,260 265,230" fill="#e6e6c8"/>
-      <!-- Dientes afilados inferiores -->
       <polygon points="145,340 160,305 175,345" fill="#e6e6c8"/>
       <polygon points="180,350 195,310 210,350" fill="#e6e6c8"/>
       <polygon points="215,345 230,305 245,340" fill="#e6e6c8"/>
@@ -128,68 +142,3 @@
   <script>
     const boton = document.getElementById('btn-susto');
     const contenedor = document.getElementById('monstruo-contenedor');
-
-    // Función que genera un grito agudo y distorsionado usando Web Audio API
-    function reproducirGritoFuerte() {
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const duracion = 2.2;
-
-      // Osciladores para simular cuerdas vocales gritando
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const ganancia = audioCtx.createGain();
-
-      // Distorsión para hacerlo más aterrador
-      const distorsion = audioCtx.createWaveShaper();
-      const curva = new Float32Array(44100);
-      for (let i = 0; i < 44100; i++) {
-        const x = (i * 2) / 44100 - 1;
-        curva[i] = ((3 + 400) * x * 20 * (Math.PI / 180)) / (Math.PI + 400 * Math.abs(x));
-      }
-      distorsion.curve = curva;
-
-      osc1.type = 'sawtooth';
-      osc2.type = 'square';
-
-      // Frecuencias agudas que caen dramáticamente (efecto de grito)
-      const ahora = audioCtx.currentTime;
-      osc1.frequency.setValueAtTime(1100, ahora);
-      osc1.frequency.exponentialRampToValueAtTime(1450, ahora + 0.15);
-      osc1.frequency.exponentialRampToValueAtTime(320, ahora + duracion);
-
-      osc2.frequency.setValueAtTime(1125, ahora);
-      osc2.frequency.exponentialRampToValueAtTime(1480, ahora + 0.15);
-      osc2.frequency.exponentialRampToValueAtTime(300, ahora + duracion);
-
-      // Volumen al máximo
-      ganancia.gain.setValueAtTime(1.0, ahora);
-      ganancia.gain.exponentialRampToValueAtTime(0.01, ahora + duracion);
-
-      osc1.connect(distorsion);
-      osc2.connect(distorsion);
-      distorsion.connect(ganancia);
-      ganancia.connect(audioCtx.destination);
-
-      osc1.start(ahora);
-      osc2.start(ahora);
-      osc1.stop(ahora + duracion);
-      osc2.stop(ahora + duracion);
-    }
-
-    boton.addEventListener('click', () => {
-      // Ocultar botón y mostrar monstruo
-      boton.style.display = 'none';
-      contenedor.style.display = 'flex';
-
-      // Disparar el grito
-      reproducirGritoFuerte();
-
-      // Opcional: Pantalla completa para mayor impacto
-      if (document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      }
-    });
-  </script>
-
-</body>
-</html>
