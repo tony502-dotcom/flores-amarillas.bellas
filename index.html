@@ -1,141 +1,195 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>¡Feliz cumpleaños, Ashley!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg1:#fff0f6;--bg2:#ffe3d6;--ink:#4a1d5c;--soft:#7a4a8a;--rose:#ff5fa2;--gold:#f5b72e;
-  --card:rgba(255,255,255,.7);--cake1:#ff8fbf;--cake2:#ffc7a8;--plate:#e9c9f0;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg1:#2a1038;--bg2:#4a1a52;--ink:#fff3ea;--soft:#e9c9f0;--rose:#ff7eb6;--gold:#ffd479;
-  --card:rgba(255,255,255,.08);--cake1:#ff7eb6;--cake2:#ffc7a8;--plate:#6b3a7a;}}
-:root[data-theme="dark"]{--bg1:#2a1038;--bg2:#4a1a52;--ink:#fff3ea;--soft:#e9c9f0;--rose:#ff7eb6;--gold:#ffd479;--card:rgba(255,255,255,.08);--cake1:#ff7eb6;--cake2:#ffc7a8;--plate:#6b3a7a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);
-  font-family:'Nunito',system-ui,sans-serif;text-align:center;overflow-x:hidden}
-main{max-width:560px;margin:0 auto;padding:28px 20px 48px;position:relative;z-index:2}
-h1{font-family:'Pacifico',cursive,serif;font-weight:400;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.15;margin:8px 0 4px;color:var(--rose)}
-h1 span{display:block;font-size:clamp(3.2rem,15vw,5.4rem);color:var(--ink)}
-.sub{color:var(--soft);font-size:1.05rem;margin:6px 0 18px}
-.stage{position:relative;width:100%;max-width:340px;margin:0 auto}
-svg{width:100%;height:auto;display:block}
-.flame{transform-origin:center bottom;animation:flick .5s ease-in-out infinite alternate;transition:opacity .4s,transform .4s}
-.flame:nth-of-type(2){animation-delay:.15s}.flame:nth-of-type(3){animation-delay:.3s}
-@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
-.out .flame{opacity:0;transform:scale(.2);animation:none}
-.smoke{opacity:0}.out .smoke{animation:smoke 1.6s ease-out forwards}
-@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-28px)}}
-button{font:700 1.05rem 'Nunito',system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff5fa2,#ff8a5c);
-  border:0;border-radius:999px;padding:14px 28px;margin:18px 0 6px;cursor:pointer;box-shadow:0 8px 20px rgba(255,95,162,.35);transition:transform .15s}
-button:active{transform:scale(.96)}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.msg{max-height:0;opacity:0;overflow:hidden;transition:max-height .9s ease,opacity .9s ease;margin-top:8px}
-.shown .msg{max-height:700px;opacity:1}
-.letter{background:var(--card);border:2px dashed var(--rose);border-radius:24px;padding:22px 20px;backdrop-filter:blur(6px);line-height:1.6}
-.letter p{margin:.4em 0}
-.wishes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0;padding:0;list-style:none}
-.wishes li{background:var(--rose);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem}
-.wishes li:nth-child(2n){background:var(--gold);color:#4a1d5c}
-.wishes li:nth-child(3n){background:#9b6bd6}
-.firma{font-family:'Pacifico',cursive,serif;color:var(--rose);font-size:1.4rem;margin-top:10px}
-.balloon{position:fixed;bottom:-120px;width:46px;height:58px;border-radius:50% 50% 48% 48%;z-index:1;opacity:.85;animation:up linear infinite}
-.balloon::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:50px;background:var(--soft);opacity:.5}
-@keyframes up{to{transform:translateY(-125vh) translateX(30px)}}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:3;width:100%;height:100%}
-@media (prefers-reduced-motion:reduce){.balloon,.flame{animation:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡No presiones el botón!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #121212;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Estilo del botón inicial */
+    #btn-susto {
+      padding: 25px 50px;
+      font-size: 28px;
+      font-weight: bold;
+      color: white;
+      background-color: #d90429;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(217, 4, 41, 0.5);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    #btn-susto:hover {
+      background-color: #ef233c;
+      transform: scale(1.05);
+    }
+
+    #btn-susto:active {
+      transform: scale(0.95);
+    }
+
+    /* Contenedor del monstruo (oculto al inicio) */
+    #monstruo-contenedor {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: black;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: parpadeo 0.1s infinite;
+    }
+
+    /* Animación de brinco y temblor del monstruo */
+    #monstruo {
+      width: 90vmin;
+      max-width: 600px;
+      animation: brinco 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards,
+                 temblor 0.08s infinite 0.35s;
+    }
+
+    @keyframes brinco {
+      0% {
+        transform: scale(0.05) translateY(300px);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.15) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes temblor {
+      0% { transform: translate(4px, 4px) rotate(1deg) scale(1.15); }
+      25% { transform: translate(-4px, -3px) rotate(-1deg) scale(1.18); }
+      50% { transform: translate(-3px, 4px) rotate(1deg) scale(1.15); }
+      75% { transform: translate(4px, -4px) rotate(-1deg) scale(1.18); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1.15); }
+    }
+
+    @keyframes parpadeo {
+      0%, 100% { background-color: #000000; }
+      50% { background-color: #3a0000; }
+    }
+  </style>
 </head>
 <body>
-<main id="app">
-  <h1>¡Feliz cumpleaños!<span>Ashley</span></h1>
-  <p class="sub">Hoy el mundo brilla un poquito más gracias a ti 🎀</p>
 
-  <div class="stage" id="stage">
-    <svg viewBox="0 0 300 280" role="img" aria-label="Pastel de cumpleaños con tres velas encendidas">
-      <ellipse cx="150" cy="252" rx="135" ry="20" fill="var(--plate)"/>
-      <rect x="60" y="170" width="180" height="72" rx="14" fill="var(--cake2)"/>
-      <rect x="82" y="116" width="136" height="64" rx="14" fill="var(--cake1)"/>
-      <path d="M60 184q15 20 30 0t30 0 30 0 30 0 30 0 30 0v-14H60z" fill="#fff" opacity=".95"/>
-      <path d="M82 130q11 17 22 0t22 0 22 0 22 0 22 0v-14H82z" fill="#fff" opacity=".95"/>
-      <circle cx="105" cy="214" r="5" fill="#fff"/><circle cx="150" cy="222" r="5" fill="var(--gold)"/><circle cx="195" cy="214" r="5" fill="#fff"/>
-      <circle cx="110" cy="158" r="4" fill="var(--gold)"/><circle cx="150" cy="150" r="4" fill="#fff"/><circle cx="190" cy="158" r="4" fill="var(--gold)"/>
-      <g>
-        <rect x="108" y="82" width="9" height="36" rx="3" fill="#9b6bd6"/>
-        <rect x="145.5" y="76" width="9" height="42" rx="3" fill="#ff5fa2"/>
-        <rect x="183" y="82" width="9" height="36" rx="3" fill="#4cc3b8"/>
-        <g class="flame"><path d="M112.5 54c9 10 8 20 0 24-8-4-9-14 0-24z" fill="#ffb300"/><path d="M112.5 64c4 5 3 9 0 11-3-2-4-6 0-11z" fill="#fff3b0"/></g>
-        <g class="flame"><path d="M150 48c9 10 8 20 0 24-8-4-9-14 0-24z" fill="#ffb300"/><path d="M150 58c4 5 3 9 0 11-3-2-4-6 0-11z" fill="#fff3b0"/></g>
-        <g class="flame"><path d="M187.5 54c9 10 8 20 0 24-8-4-9-14 0-24z" fill="#ffb300"/><path d="M187.5 64c4 5 3 9 0 11-3-2-4-6 0-11z" fill="#fff3b0"/></g>
-        <g class="smoke" fill="none" stroke="var(--soft)" stroke-width="2" stroke-linecap="round">
-          <path d="M112 76q-6-10 0-18"/><path d="M150 70q-6-10 0-18"/><path d="M188 76q-6-10 0-18"/>
-        </g>
-      </g>
+  <button id="btn-susto">Presiona el botón</button>
+
+  <div id="monstruo-contenedor">
+    <!-- Monstruo dibujado en SVG para que cargue al instante -->
+    <svg id="monstruo" viewBox="0 0 400 400" xmlns="http://w3.org">
+      <!-- Cabeza deforme -->
+      <path d="M80,150 C60,50 340,50 320,150 C340,250 290,370 200,380 C110,370 60,250 80,150 Z" fill="#1e241e" stroke="#000" stroke-width="8"/>
+      <!-- Cuernos -->
+      <path d="M100,100 Q50,20 120,60 Z" fill="#4a0e0e"/>
+      <path d="M300,100 Q350,20 280,60 Z" fill="#4a0e0e"/>
+      <!-- Ojos desorbitados -->
+      <circle cx="140" cy="150" r="38" fill="#fff"/>
+      <circle cx="260" cy="150" r="38" fill="#fff"/>
+      <circle cx="140" cy="150" r="10" fill="#ff0000"/>
+      <circle cx="260" cy="150" r="10" fill="#ff0000"/>
+      <circle cx="140" cy="150" r="4" fill="#000"/>
+      <circle cx="260" cy="150" r="4" fill="#000"/>
+      <!-- Ojeras -->
+      <path d="M100,185 Q140,210 180,185" stroke="#000" stroke-width="6" fill="none"/>
+      <path d="M220,185 Q260,210 300,185" stroke="#000" stroke-width="6" fill="none"/>
+      <!-- Boca enorme gritando -->
+      <ellipse cx="200" cy="285" rx="75" ry="85" fill="#2b0000" stroke="#000" stroke-width="8"/>
+      <!-- Dientes afilados superiores -->
+      <polygon points="140,225 155,260 170,220" fill="#e6e6c8"/>
+      <polygon points="175,215 190,255 205,215" fill="#e6e6c8"/>
+      <polygon points="210,215 225,255 240,220" fill="#e6e6c8"/>
+      <polygon points="240,225 255,260 265,230" fill="#e6e6c8"/>
+      <!-- Dientes afilados inferiores -->
+      <polygon points="145,340 160,305 175,345" fill="#e6e6c8"/>
+      <polygon points="180,350 195,310 210,350" fill="#e6e6c8"/>
+      <polygon points="215,345 230,305 245,340" fill="#e6e6c8"/>
     </svg>
   </div>
 
-  <button id="btn" type="button">Sopla las velas 🕯️</button>
+  <script>
+    const boton = document.getElementById('btn-susto');
+    const contenedor = document.getElementById('monstruo-contenedor');
 
-  <div class="msg" aria-live="polite">
-    <div class="letter">
-      <p><strong>Querida Ashley,</strong></p>
-      <p>Que este nuevo año de vida venga lleno de risas, abrazos y sueños cumplidos. Eres una persona maravillosa y mereces todo lo bonito del mundo. ¡Que lo disfrutes muchísimo!</p>
-      <ul class="wishes"><li>Alegría</li><li>Amor</li><li>Salud</li><li>Aventuras</li><li>Pastel infinito</li></ul>
-      <p class="firma">Con mucho cariño 💖</p>
-    </div>
-  </div>
-</main>
-<canvas id="c" aria-hidden="true"></canvas>
+    // Función que genera un grito agudo y distorsionado usando Web Audio API
+    function reproducirGritoFuerte() {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const duracion = 2.2;
 
-<script>
-(function(){
-  var cols=['#ff5fa2','#f5b72e','#9b6bd6','#4cc3b8','#ff8a5c','#ffffff'];
-  var app=document.getElementById('app'),btn=document.getElementById('btn'),stage=document.getElementById('stage');
-  // Globos flotantes
-  for(var i=0;i<9;i++){
-    var b=document.createElement('div');b.className='balloon';
-    b.style.left=(5+i*11)+'%';b.style.background=cols[i%5];
-    b.style.animationDuration=(12+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*14)+'s';
-    document.body.appendChild(b);
-  }
-  // Confeti
-  var cv=document.getElementById('c'),ctx=cv.getContext('2d'),parts=[],running=false;
-  function size(){cv.width=innerWidth;cv.height=innerHeight}
-  size();addEventListener('resize',size);
-  function burst(){
-    for(var i=0;i<160;i++){
-      var a=Math.random()*Math.PI*2,s=4+Math.random()*9;
-      parts.push({x:innerWidth/2,y:innerHeight*0.35,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,
-        w:6+Math.random()*6,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,
-        c:cols[Math.floor(Math.random()*cols.length)],life:1});
+      // Osciladores para simular cuerdas vocales gritando
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const ganancia = audioCtx.createGain();
+
+      // Distorsión para hacerlo más aterrador
+      const distorsion = audioCtx.createWaveShaper();
+      const curva = new Float32Array(44100);
+      for (let i = 0; i < 44100; i++) {
+        const x = (i * 2) / 44100 - 1;
+        curva[i] = ((3 + 400) * x * 20 * (Math.PI / 180)) / (Math.PI + 400 * Math.abs(x));
+      }
+      distorsion.curve = curva;
+
+      osc1.type = 'sawtooth';
+      osc2.type = 'square';
+
+      // Frecuencias agudas que caen dramáticamente (efecto de grito)
+      const ahora = audioCtx.currentTime;
+      osc1.frequency.setValueAtTime(1100, ahora);
+      osc1.frequency.exponentialRampToValueAtTime(1450, ahora + 0.15);
+      osc1.frequency.exponentialRampToValueAtTime(320, ahora + duracion);
+
+      osc2.frequency.setValueAtTime(1125, ahora);
+      osc2.frequency.exponentialRampToValueAtTime(1480, ahora + 0.15);
+      osc2.frequency.exponentialRampToValueAtTime(300, ahora + duracion);
+
+      // Volumen al máximo
+      ganancia.gain.setValueAtTime(1.0, ahora);
+      ganancia.gain.exponentialRampToValueAtTime(0.01, ahora + duracion);
+
+      osc1.connect(distorsion);
+      osc2.connect(distorsion);
+      distorsion.connect(ganancia);
+      ganancia.connect(audioCtx.destination);
+
+      osc1.start(ahora);
+      osc2.start(ahora);
+      osc1.stop(ahora + duracion);
+      osc2.stop(ahora + duracion);
     }
-    if(!running){running=true;requestAnimationFrame(tick)}
-  }
-  function tick(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    parts=parts.filter(function(p){return p.life>0&&p.y<cv.height+20});
-    parts.forEach(function(p){
-      p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.006;
-      ctx.save();ctx.globalAlpha=Math.max(p.life,0);ctx.translate(p.x,p.y);ctx.rotate(p.r);
-      ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+
+    boton.addEventListener('click', () => {
+      // Ocultar botón y mostrar monstruo
+      boton.style.display = 'none';
+      contenedor.style.display = 'flex';
+
+      // Disparar el grito
+      reproducirGritoFuerte();
+
+      // Opcional: Pantalla completa para mayor impacto
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
     });
-    if(parts.length)requestAnimationFrame(tick);else running=false;
-  }
-  var done=false;
-  btn.addEventListener('click',function(){
-    if(!done){
-      done=true;stage.classList.add('out');app.classList.add('shown');
-      btn.textContent='¡Otra ronda de confeti! 🎉';
-      burst();setTimeout(burst,500);
-      setTimeout(function(){app.querySelector('.msg').scrollIntoView({behavior:'smooth',block:'center'})},700);
-    }else{burst()}
-  });
-})();
-</script>
+  </script>
+
 </body>
 </html>
