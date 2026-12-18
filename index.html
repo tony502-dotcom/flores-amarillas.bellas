@@ -1,144 +1,151 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¡No presiones el botón!</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      display: flex;
-      min-height: 100vh;
-      min-height: 100dvh;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #121212;
-      font-family: Arial, sans-serif;
-    }
-
-    #btn-susto {
-      padding: 25px 50px;
-      border: 0;
-      border-radius: 12px;
-      background: #d90429;
-      box-shadow: 0 8px 25px rgb(217 4 41 / 50%);
-      color: #fff;
-      cursor: pointer;
-      font-size: 28px;
-      font-weight: bold;
-      transition: transform 0.2s, background-color 0.2s;
-    }
-
-    #btn-susto:hover {
-      transform: scale(1.05);
-      background: #ef233c;
-    }
-
-    #btn-susto:active {
-      transform: scale(0.95);
-    }
-
-    #btn-susto:focus-visible {
-      outline: 3px solid #fff;
-      outline-offset: 5px;
-    }
-
-    #monstruo-contenedor[hidden] {
-      display: none;
-    }
-
-    #monstruo-contenedor {
-      position: fixed;
-      z-index: 9999;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #160000;
-    }
-
-    #monstruo {
-      width: 90vmin;
-      max-width: 600px;
-      animation: brinco 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.49) both,
-                 temblor 0.12s 0.35s infinite;
-    }
-
-    @keyframes brinco {
-      from {
-        transform: scale(0.05) translateY(300px);
-        opacity: 0;
-      }
-      to {
-        transform: scale(1.15);
-        opacity: 1;
-      }
-    }
-
-    @keyframes temblor {
-      0%, 100% { transform: translate(0, 0) rotate(0) scale(1.15); }
-      25% { transform: translate(-3px, 2px) rotate(-0.5deg) scale(1.16); }
-      50% { transform: translate(3px, -2px) rotate(0.5deg) scale(1.15); }
-      75% { transform: translate(-2px, -2px) rotate(-0.5deg) scale(1.16); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #monstruo {
-        animation: none;
-      }
-
-      #btn-susto {
-        transition: none;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorpresa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        /* Estilo del botón inicial */
+        #btn-susto {
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            background-color: #e63946;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(230, 57, 70, 0.4);
+            transition: transform 0.1s;
+        }
+        #btn-susto:active {
+            transform: scale(0.95);
+        }
+        /* Contenedor oculto del susto */
+        #pantalla-susto {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+            z-index: 9999;
+        }
+        /* Imagen con animación de temblor y zoom */
+        #imagen-momo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: temblor 0.08s infinite;
+        }
+        @keyframes temblor {
+            0% { transform: scale(1.1) translate(5px, 5px); }
+            25% { transform: scale(1.15) translate(-5px, -5px); }
+            50% { transform: scale(1.1) translate(-5px, 5px); }
+            75% { transform: scale(1.15) translate(5px, -5px); }
+            100% { transform: scale(1.1) translate(0px, 0px); }
+        }
+    </style>
 </head>
 <body>
-  <button id="btn-susto" type="button">Presiona el botón</button>
 
-  <div
-    id="monstruo-contenedor"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Sorpresa"
-    tabindex="-1"
-    hidden
-  >
-    <svg
-      id="monstruo"
-      viewBox="0 0 400 400"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Monstruo con ojos saltones y una boca abierta"
-    >
-      <path d="M80,150 C60,50 340,50 320,150 C340,250 290,370 200,380 C110,370 60,250 80,150 Z" fill="#1e241e" stroke="#000" stroke-width="8"/>
-      <path d="M100,100 Q50,20 120,60 Z" fill="#4a0e0e"/>
-      <path d="M300,100 Q350,20 280,60 Z" fill="#4a0e0e"/>
-      <circle cx="140" cy="150" r="38" fill="#fff"/>
-      <circle cx="260" cy="150" r="38" fill="#fff"/>
-      <circle cx="140" cy="150" r="10" fill="#f00"/>
-      <circle cx="260" cy="150" r="10" fill="#f00"/>
-      <circle cx="140" cy="150" r="4" fill="#000"/>
-      <circle cx="260" cy="150" r="4" fill="#000"/>
-      <path d="M100,185 Q140,210 180,185" fill="none" stroke="#000" stroke-width="6"/>
-      <path d="M220,185 Q260,210 300,185" fill="none" stroke="#000" stroke-width="6"/>
-      <ellipse cx="200" cy="285" rx="75" ry="85" fill="#2b0000" stroke="#000" stroke-width="8"/>
-      <polygon points="140,225 155,260 170,220" fill="#e6e6c8"/>
-      <polygon points="175,215 190,255 205,215" fill="#e6e6c8"/>
-      <polygon points="210,215 225,255 240,220" fill="#e6e6c8"/>
-      <polygon points="240,225 255,260 265,230" fill="#e6e6c8"/>
-      <polygon points="145,340 160,305 175,345" fill="#e6e6c8"/>
-      <polygon points="180,350 195,310 210,350" fill="#e6e6c8"/>
-      <polygon points="215,345 230,305 245,340" fill="#e6e6c8"/>
-    </svg>
-  </div>
+    <button id="btn-susto">Presiona el botón</button>
 
-  <script>
-    const boton = document.getElementById('btn-susto');
-    const contenedor = document.getElementById('monstruo-contenedor');
+    <div id="pantalla-susto">
+        <!-- Puedes cambiar este enlace por la ruta de una imagen local (ej. "momo.jpg") si lo deseas -->
+        <img id="imagen-momo" src="https://wikimedia.org" alt="Susto">
+    </div>
+
+    <script>
+        const boton = document.getElementById('btn-susto');
+        const pantallaSusto = document.getElementById('pantalla-susto');
+
+        // Función que genera un grito sintetizado muy fuerte y agudo
+        function reproducirGritoFuerte() {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioContext();
+            const duracion = 2.5; // Duración en segundos
+
+            // Nodo de ganancia (volumen al máximo)
+            const masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(1.0, ctx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duracion);
+
+            // Distorsión para que suene más terrorífico y estridente
+            const distortion = ctx.createWaveShaper();
+            function makeDistortionCurve(amount) {
+                const k = amount;
+                const n_samples = 44100;
+                const curve = new Float32Array(n_samples);
+                for (let i = 0; i < n_samples; ++i) {
+                    const x = (i * 2) / n_samples - 1;
+                    curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+                }
+                return curve;
+            }
+            distortion.curve = makeDistortionCurve(400);
+
+            // Osciladores que simulan frecuencias de un grito humano agudo
+            const freqs =;
+            freqs.forEach(f => {
+                const osc = ctx.createOscillator();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(f, ctx.currentTime);
+                // Variación rápida de tono (vibrato de terror)
+                osc.frequency.linearRampToValueAtTime(f * 1.3, ctx.currentTime + 0.3);
+                osc.frequency.linearRampToValueAtTime(f * 0.7, ctx.currentTime + duracion);
+
+                osc.connect(distortion);
+                osc.start();
+                osc.stop(ctx.currentTime + duracion);
+            });
+
+            // Ruido blanco para simular aire/garganta rasgada
+            const bufferSize = ctx.sampleRate * duracion;
+            const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+            const whiteNoise = ctx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+            whiteNoise.connect(distortion);
+            whiteNoise.start();
+
+            // Conectar todo a los altavoces
+            distortion.connect(masterGain);
+            masterGain.connect(ctx.destination);
+        }
+
+        boton.addEventListener('click', () => {
+            // Intentar poner en pantalla completa para mayor impacto
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+
+            // Ocultar botón y mostrar imagen temblando
+            boton.style.display = 'none';
+            pantallaSusto.style.display = 'block';
+
+            // Activar el sonido
+            reproducirGritoFuerte();
+        });
+    </script>
+</body>
+</html>
