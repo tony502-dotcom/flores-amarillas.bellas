@@ -1,156 +1,266 @@
-diff --git a/workspaces/flores-amarillas.bellas/copilot-worktrees/flores-amarillas.bellas/curly-succotash/index.html b/workspaces/flores-amarillas.bellas/copilot-worktrees/flores-amarillas.bellas/curly-succotash/index.html
-index 0000000..0000000 100644
---- a/workspaces/flores-amarillas.bellas/copilot-worktrees/flores-amarillas.bellas/curly-succotash/index.html
-+++ b/workspaces/flores-amarillas.bellas/copilot-worktrees/flores-amarillas.bellas/curly-succotash/index.html
-@@ -1,152 +1,152 @@
- <!DOCTYPE html>
- <html lang="es">
- <head>
-     <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <title>Sorpresa</title>
-     <style>
-         * {
-             margin: 0;
-             padding: 0;
-             box-sizing: border-box;
-         }
-         body {
-             background-color: #121212;
-             color: white;
-             font-family: Arial, sans-serif;
-             height: 100vh;
-             display: flex;
-             justify-content: center;
-             align-items: center;
-             overflow: hidden;
-         }
-         /* Estilo del botón inicial */
-         #btn-susto {
-             padding: 20px 40px;
-             font-size: 24px;
-             font-weight: bold;
-             color: white;
-             background-color: #e63946;
-             border: none;
-             border-radius: 12px;
-             cursor: pointer;
-             box-shadow: 0 8px 15px rgba(230, 57, 70, 0.4);
-             transition: transform 0.1s;
-         }
-         #btn-susto:active {
-             transform: scale(0.95);
-         }
-         /* Contenedor oculto del susto */
-         #pantalla-susto {
-             display: none;
-             position: fixed;
-             top: 0;
-             left: 0;
-             width: 100vw;
-             height: 100vh;
-             background-color: black;
-             z-index: 9999;
-         }
-         /* Imagen con animación de temblor y zoom */
-         #imagen-momo {
-             width: 100%;
-             height: 100%;
-             object-fit: cover;
-             animation: temblor 0.08s infinite;
-         }
-         @keyframes temblor {
-             0% { transform: scale(1.1) translate(5px, 5px); }
-             25% { transform: scale(1.15) translate(-5px, -5px); }
-             50% { transform: scale(1.1) translate(-5px, 5px); }
-             75% { transform: scale(1.15) translate(5px, -5px); }
-             100% { transform: scale(1.1) translate(0px, 0px); }
-         }
-     </style>
- </head>
- <body>
- 
-     <button id="btn-susto">Presiona el botón</button>
- 
-     <div id="pantalla-susto">
-         <!-- Puedes cambiar este enlace por la ruta de una imagen local (ej. "momo.jpg") si lo deseas -->
-         <img id="imagen-momo" src="https://wikimedia.org" alt="Susto">
-     </div>
- 
-     <script>
-         const boton = document.getElementById('btn-susto');
-         const pantallaSusto = document.getElementById('pantalla-susto');
- 
-         // Función que genera un grito sintetizado muy fuerte y agudo
-         function reproducirGritoFuerte() {
-             const AudioContext = window.AudioContext || window.webkitAudioContext;
-             const ctx = new AudioContext();
-             const duracion = 2.5; // Duración en segundos
- 
-             // Nodo de ganancia (volumen al máximo)
-             const masterGain = ctx.createGain();
-             masterGain.gain.setValueAtTime(1.0, ctx.currentTime);
-             masterGain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duracion);
- 
-             // Distorsión para que suene más terrorífico y estridente
-             const distortion = ctx.createWaveShaper();
-             function makeDistortionCurve(amount) {
-                 const k = amount;
-                 const n_samples = 44100;
-                 const curve = new Float32Array(n_samples);
-                 for (let i = 0; i < n_samples; ++i) {
-                     const x = (i * 2) / n_samples - 1;
-                     curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
-                 }
-                 return curve;
-             }
-             distortion.curve = makeDistortionCurve(400);
- 
-             // Osciladores que simulan frecuencias de un grito humano agudo
-             const freqs =;
-             freqs.forEach(f => {
-                 const osc = ctx.createOscillator();
-                 osc.type = 'sawtooth';
-                 osc.frequency.setValueAtTime(f, ctx.currentTime);
-                 // Variación rápida de tono (vibrato de terror)
-                 osc.frequency.linearRampToValueAtTime(f * 1.3, ctx.currentTime + 0.3);
-                 osc.frequency.linearRampToValueAtTime(f * 0.7, ctx.currentTime + duracion);
- 
-                 osc.connect(distortion);
-                 osc.start();
-                 osc.stop(ctx.currentTime + duracion);
-             });
- 
-             // Ruido blanco para simular aire/garganta rasgada
-             const bufferSize = ctx.sampleRate * duracion;
-             const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-             const output = noiseBuffer.getChannelData(0);
-             for (let i = 0; i < bufferSize; i++) {
-                 output[i] = Math.random() * 2 - 1;
-             }
-             const whiteNoise = ctx.createBufferSource();
-             whiteNoise.buffer = noiseBuffer;
-             whiteNoise.connect(distortion);
-             whiteNoise.start();
- 
-             // Conectar todo a los altavoces
-             distortion.connect(masterGain);
-             masterGain.connect(ctx.destination);
-         }
- 
-         boton.addEventListener('click', () => {
-             // Intentar poner en pantalla completa para mayor impacto
-             if (document.documentElement.requestFullscreen) {
-                 document.documentElement.requestFullscreen().catch(() => {});
-             }
- 
-             // Ocultar botón y mostrar imagen temblando
-             boton.style.display = 'none';
-             pantallaSusto.style.display = 'block';
- 
-             // Activar el sonido
-             reproducirGritoFuerte();
-         });
-     </script>
- </body>
- </html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Navidad!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1b3b4b 0%, #0d1f2d 55%, #07111a 100%);
+      color: #fff8ee;
+      font-family: Georgia, "Times New Roman", serif;
+      overflow: hidden;
+    }
+
+    .nieve {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .copo {
+      position: absolute;
+      top: -10%;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: caer linear infinite;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(25px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .tarjeta {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      width: 100%;
+      padding: 40px 32px 34px;
+      text-align: center;
+      background: rgba(15, 34, 48, 0.84);
+      border: 2px solid rgba(244, 201, 93, 0.65);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(244, 201, 93, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .guirnalda {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .luz {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      animation: brillar 1.6s ease-in-out infinite alternate;
+    }
+
+    .luz:nth-child(4n + 1) {
+      background: #ff5d5d;
+      box-shadow: 0 0 12px #ff5d5d;
+    }
+
+    .luz:nth-child(4n + 2) {
+      background: #f4c95d;
+      box-shadow: 0 0 12px #f4c95d;
+      animation-delay: 0.4s;
+    }
+
+    .luz:nth-child(4n + 3) {
+      background: #4cd97b;
+      box-shadow: 0 0 12px #4cd97b;
+      animation-delay: 0.8s;
+    }
+
+    .luz:nth-child(4n + 4) {
+      background: #70d6ff;
+      box-shadow: 0 0 12px #70d6ff;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes brillar {
+      from {
+        opacity: 0.45;
+        transform: scale(0.88);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+    }
+
+    .arbol {
+      font-family: "Courier New", monospace;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      margin: 0 auto 20px;
+      display: inline-block;
+      color: #54d17a;
+      text-shadow: 0 0 10px rgba(84, 209, 122, 0.4);
+    }
+
+    .estrella {
+      color: #ffd166;
+      font-size: 1.45rem;
+      text-shadow: 0 0 16px #ffd166;
+    }
+
+    .tronco {
+      color: #b07d4f;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      color: #f4c95d;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 18px rgba(244, 201, 93, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .mensaje {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: #f7efe2;
+      margin-bottom: 14px;
+    }
+
+    .deseo {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(244, 201, 93, 0.12);
+      border: 1px dashed rgba(244, 201, 93, 0.45);
+      color: #ffe394;
+      font-style: italic;
+      font-size: 1rem;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 11px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d64045, #a9262b);
+      color: #fff8ee;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 64, 69, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .firma {
+      margin-top: 24px;
+      font-size: 0.95rem;
+      color: #b8cedb;
+    }
+  </style>
+</head>
+<body>
+  <div class="nieve" id="nieve" aria-hidden="true"></div>
+
+  <main class="tarjeta">
+    <div class="guirnalda" aria-hidden="true">
+      <span class="luz"></span><span class="luz"></span><span class="luz"></span>
+      <span class="luz"></span><span class="luz"></span><span class="luz"></span>
+      <span class="luz"></span><span class="luz"></span><span class="luz"></span>
+    </div>
+
+    <pre class="arbol" aria-label="Árbol de Navidad decorado"><span class="estrella">★</span>
+/•\
+/* o *\
+/o • * •\
+/* o • * o\
+<span class="tronco">|||</span></pre>
+
+    <h1>¡Feliz Navidad!</h1>
+
+    <p class="mensaje">
+      Que esta noche ilumine tu casa con paz, abrazos sinceros y risas que se
+      queden guardadas todo el año.
+    </p>
+    <p class="mensaje">
+      Gracias por compartir tu luz, tu tiempo y los momentos sencillos que hacen
+      que la vida se sienta más bonita.
+    </p>
+
+    <div class="deseo" id="deseo">
+      Que nunca te falte un motivo para sonreír ni un lugar donde sentirte en paz.
+    </div>
+
+    <button type="button" id="botonDeseo">Abrir otro deseo navideño</button>
+
+    <p class="firma">Con mucho cariño, en esta Navidad ✨</p>
+  </main>
+
+  <script>
+    const nieve = document.getElementById("nieve");
+    const simbolos = ["❄", "❅", "❆", "·"];
+
+    for (let i = 0; i < 38; i++) {
+      const copo = document.createElement("span");
+      copo.className = "copo";
+      copo.textContent = simbolos[i % simbolos.length];
+      copo.style.left = Math.random() * 100 + "vw";
+      copo.style.fontSize = (0.75 + Math.random() * 1.15) + "rem";
+      copo.style.animationDuration = (6 + Math.random() * 9) + "s";
+      copo.style.animationDelay = (-Math.random() * 12) + "s";
+      nieve.appendChild(copo);
+    }
+
+    const deseos = [
+      "Que nunca te falte un motivo para sonreír ni un lugar donde sentirte en paz.",
+      "Que la mesa se llene de historias bonitas y el corazón de calma y gratitud.",
+      "Que el nuevo año te acerque a los sueños que guardas con más ilusión.",
+      "Que cada abrazo de esta Navidad te dure todo el invierno y mucho más.",
+      "Que la salud, el amor y las buenas noticias encuentren siempre tu puerta."
+    ];
+
+    let indice = 0;
+    const cajaDeseo = document.getElementById("deseo");
+    const boton = document.getElementById("botonDeseo");
+
+    boton.addEventListener("click", () => {
+      indice = (indice + 1) % deseos.length;
+      cajaDeseo.textContent = deseos[indice];
+    });
+  </script>
+</body>
+</html>
